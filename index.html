@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>بهارِ من ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Vazirmatn',sans-serif}
+body{
+background:linear-gradient(135deg,#b31217,#e52d27);
+color:#fff;overflow-x:hidden
+}
+header{
+position:fixed;top:0;width:100%;
+background:rgba(0,0,0,.35);
+backdrop-filter:blur(10px);
+z-index:100
+}
+nav{
+display:flex;justify-content:space-between;
+padding:15px 30px;align-items:center
+}
+nav ul{display:flex;gap:20px;list-style:none}
+nav a{color:#fff;text-decoration:none;font-weight:500}
+.logo{font-size:20px}
+
+section{padding:100px 20px;text-align:center}
+
+.hero{
+height:100vh;display:flex;flex-direction:column;
+justify-content:center;align-items:center
+}
+.hero h1{font-size:3rem;margin-bottom:20px}
+.hero p{font-size:1.2rem;max-width:520px;line-height:2}
+
+button{
+margin-top:25px;
+background:#fff;color:#e52d27;
+border:none;padding:12px 35px;
+border-radius:30px;cursor:pointer;
+font-size:1rem;transition:.3s
+}
+button:hover{transform:scale(1.08);background:#ffe0e6}
+
+.card-box{
+display:flex;justify-content:center;
+gap:20px;flex-wrap:wrap;margin-top:40px
+}
+.card{
+background:rgba(255,255,255,.2);
+padding:30px;border-radius:20px;
+width:220px;backdrop-filter:blur(10px)
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:15px;margin-top:30px
+}
+.gallery div{
+background:rgba(255,255,255,.25);
+height:180px;border-radius:15px;
+display:flex;align-items:center;
+justify-content:center;font-size:18px
+}
+
+.counter{
+font-size:1.6rem;margin-top:25px;line-height:2
+}
+
+footer{
+padding:30px;background:rgba(0,0,0,.45)
+}
+
+.heart{
+position:fixed;bottom:-50px;
+font-size:20px;animation:float 6s linear infinite;
+opacity:.8
+}
+
+.music-btn{
+position:fixed;bottom:20px;left:20px;
+background:#fff;color:#e52d27;
+padding:12px;border-radius:50%;
+cursor:pointer;font-size:18px
+}
+
+@keyframes float{
+from{transform:translateY(0)}
+to{transform:translateY(-120vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<div class="logo">❤️ Bahar</div>
+<ul>
+<li><a href="#home">خانه</a></li>
+<li><a href="#about">بهار</a></li>
+<li><a href="#memories">خاطرات</a></li>
+<li><a href="#gallery">گالری</a></li>
+<li><a href="#time">زمان باهم</a></li>
+</ul>
+</nav>
+</header>
+
+<section id="home" class="hero">
+<h1 id="typing"></h1>
+<p>
+بهار جان،  
+از روزی که اومدی توی زندگیم،  
+همه‌چیز رنگ عشق گرفت ❤️
+</p>
+<button onclick="scrollToSection('about')">ادامه داستان ما 💖</button>
+</section>
+
+<section id="about">
+<h2>بهارِ من 🌸</h2>
+<p>
+تو آرامش قلب منی  
+و قشنگ‌ترین اتفاق زندگی من  
+بودنت، خودش عشقه...
+</p>
+</section>
+
+<section id="memories">
+<h2>خاطرات ما 💕</h2>
+<div class="card-box">
+<div class="card">۷ دی ۱۴۰۴ 📅<br>اولین آشنایی</div>
+<div class="card">اولین خنده 😊</div>
+<div class="card">اولین دوستت دارم ❤️</div>
+</div>
+</section>
+
+<section id="gallery">
+<h2>گالری خاطرات 📸</h2>
+<div class="gallery">
+<div>عشقِ ما 1</div>
+<div>عشقِ ما 2</div>
+<div>عشقِ ما 3</div>
+<div>عشقِ ما 4</div>
+</div>
+</section>
+
+<section id="time">
+<h2>چقدر باهمیم ⏳</h2>
+<div class="counter" id="counter"></div>
+</section>
+
+<footer>
+<p>ساخته شده با تمام قلبم ❤️ فقط برای بهار</p>
+</footer>
+
+<audio id="music" loop>
+<source src="https://dl.sndup.net/y9qf/love.mp3" type="audio/mpeg">
+</audio>
+<div class="music-btn" onclick="toggleMusic()">🎵</div>
+
+<script>
+// Typing effect
+const text="بهارِ من، ولنتاینمون مبارک ❤️";
+let i=0;
+const typing=document.getElementById("typing");
+(function type(){
+if(i<text.length){
+typing.innerHTML+=text.charAt(i++);
+setTimeout(type,120)
+}})();
+
+// Smooth scroll
+function scrollToSection(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"})
+}
+
+// Floating hearts
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(14+Math.random()*22)+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000)
+},300);
+
+// ✅ Counter – تاریخ دقیق آشنایی: 7 دی 1404
+// معادل میلادی: 2025-12-28
+const startDate = new Date("2025-12-28T00:00:00");
+
+setInterval(()=>{
+const now = new Date();
+let diff = now - startDate;
+
+const days = Math.floor(diff / (1000*60*60*24));
+const hours = Math.floor(diff / (1000*60*60) % 24);
+const minutes = Math.floor(diff / (1000*60) % 60);
+const seconds = Math.floor(diff / 1000 % 60);
+
+document.getElementById("counter").innerHTML =
+`${days} روز، ${hours} ساعت، ${minutes} دقیقه، ${seconds} ثانیه<br>کنار هم ❤️`;
+},1000);
+
+// Music
+let playing=false;
+const music=document.getElementById("music");
+function toggleMusic(){
+playing ? music.pause() : music.play();
+playing=!playing;
+}
+</script>
+
+</body>
+</html>
